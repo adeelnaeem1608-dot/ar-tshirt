@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR T-Shirt Store</title>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+    
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; margin: 0; padding: 20px; background-color: #f8f9fa; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        h1 { color: #333; margin-bottom: 10px; }
+        p { color: #666; margin-bottom: 20px; }
+        
+        /* 3D Viewer ki styling */
+        model-viewer {
+            width: 100%;
+            height: 450px;
+            background-color: #ffffff;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* AR Button Style */
+        .ar-button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .price { font-size: 24px; color: #28a745; font-weight: bold; margin: 15px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>👕 AR T-Shirt Preview</h1>
+    <p>3D model ko dekhein aur apne room mein try karne ke liye niche click karein.</p>
+
+    <model-viewer 
+        src="tshirt.glb" 
+        ar 
+        ar-modes="webxr scene-viewer quick-look" 
+        camera-controls 
+        shadow-intensity="1" 
+        auto-rotate 
+        environment-image="neutral"
+        alt="A 3D model of a T-Shirt">
+        
+        <button slot="ar-button" class="ar-button">
+            ✨ View in your Room (AR)
+        </button>
+        
+    </model-viewer>
+
+    <div class="price">Rs. 1,500</div>
+    <button style="padding: 10px 20px; cursor: pointer;">Add to Cart</button>
+
+    <p style="margin-top: 25px; font-size: 12px; color: #999;">
+        Note: AR feature ke liye mobile browser (Chrome/Safari) ka istemal karein.
+    </p>
+</div>
+
+</body>
+</html>
